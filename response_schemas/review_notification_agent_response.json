@@ -1,0 +1,36 @@
+{
+  "agent_name": "Review Notification Agent",
+  "agent_id": "6996ed1b48f72e2d6a13ffa5",
+  "description": "Sends review request emails to specified team members via Gmail and creates a review meeting event on Google Calendar with attendees and agenda",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_status": "string",
+    "recipients": [
+      "string"
+    ],
+    "calendar_event_status": "string",
+    "event_title": "string",
+    "event_datetime": "string",
+    "details": "string"
+  },
+  "example_response": {
+    "email_status": "sample string",
+    "recipients": [
+      "sample string"
+    ],
+    "calendar_event_status": "sample string",
+    "event_title": "sample string",
+    "event_datetime": "sample string",
+    "details": "sample string"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}

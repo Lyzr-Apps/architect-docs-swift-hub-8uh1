@@ -1,0 +1,102 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "System Requirements Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "doc_gen_manager",
+        "type": "Agent",
+        "label": "Document Generation Manager",
+        "nodeCategory": "agent",
+        "agent_id": "6996ecec0ec35fe64b433816",
+        "agent_name": "Document Generation Manager",
+        "description": "Coordinates requirements analysis and document drafting sub-agents; aggregates output into a complete structured design document",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.3,
+        "top_p": 1,
+        "is_manager": true,
+        "managed_agents": ["6996ecdd507e70aef3ea25bb", "6996ecdd00057fe9f1918ce3"],
+        "tools": []
+      },
+      {
+        "id": "req_analyzer",
+        "type": "Agent",
+        "label": "Requirements Analyzer Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6996ecdd507e70aef3ea25bb",
+        "agent_name": "Requirements Analyzer Agent",
+        "description": "Parses raw requirements input, identifies system components, dependencies, constraints, and structures them into categorized sections",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "is_sub_agent": true,
+        "parent_agent": "6996ecec0ec35fe64b433816",
+        "tools": []
+      },
+      {
+        "id": "doc_drafter",
+        "type": "Agent",
+        "label": "Document Drafter Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6996ecdd00057fe9f1918ce3",
+        "agent_name": "Document Drafter Agent",
+        "description": "Takes structured requirements and selected template, generates the full design document with architecture diagrams descriptions, data flow narratives, API contracts, and non-functional requirements",
+        "provider": "anthropic",
+        "model": "claude-sonnet-4-5",
+        "temperature": 0.4,
+        "top_p": 0.95,
+        "is_sub_agent": true,
+        "parent_agent": "6996ecec0ec35fe64b433816",
+        "tools": []
+      },
+      {
+        "id": "github_agent",
+        "type": "Agent",
+        "label": "GitHub Version Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6996ed1a48f72e2d6a13ffa3",
+        "agent_name": "GitHub Version Agent",
+        "description": "Commits the finalized design document to the specified GitHub repository and branch, creating or updating files with a descriptive commit message",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "tools": ["GITHUB_CREATE_A_REPOSITORY_FOR_THE_AUTHENTICATED_USER", "GITHUB_CREATE_AN_ISSUE"]
+      },
+      {
+        "id": "review_agent",
+        "type": "Agent",
+        "label": "Review Notification Agent",
+        "nodeCategory": "agent",
+        "agent_id": "6996ed1b48f72e2d6a13ffa5",
+        "agent_name": "Review Notification Agent",
+        "description": "Sends review request emails to specified team members via Gmail and creates a review meeting event on Google Calendar with attendees and agenda",
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "top_p": 1,
+        "tools": ["GMAIL_SEND_EMAIL", "GOOGLECALENDAR_CREATE_EVENT"]
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Final Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "doc_gen_manager" },
+      { "source": "doc_gen_manager", "target": "req_analyzer" },
+      { "source": "doc_gen_manager", "target": "doc_drafter" },
+      { "source": "doc_gen_manager", "target": "github_agent" },
+      { "source": "github_agent", "target": "review_agent" },
+      { "source": "review_agent", "target": "output_node" }
+    ]
+  }
+}

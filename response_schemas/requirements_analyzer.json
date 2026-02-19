@@ -1,0 +1,82 @@
+{
+  "agent_name": "Requirements Analyzer Agent",
+  "agent_id": "6996ecdd507e70aef3ea25bb",
+  "description": "Parses raw requirements input, identifies system components, dependencies, constraints, and structures them into categorized sections",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "system_components": [
+      {
+        "name": "string",
+        "description": "string",
+        "type": "string"
+      }
+    ],
+    "dependencies": [
+      {
+        "from": "string",
+        "to": "string",
+        "relationship": "string"
+      }
+    ],
+    "constraints": [
+      {
+        "category": "string",
+        "description": "string"
+      }
+    ],
+    "integration_points": [
+      {
+        "name": "string",
+        "protocol": "string",
+        "description": "string"
+      }
+    ],
+    "non_functional_requirements": [
+      {
+        "category": "string",
+        "requirement": "string"
+      }
+    ],
+    "ambiguities": ["string"],
+    "summary": "string"
+  },
+  "example_response": {
+    "system_components": [
+      {
+        "name": "API Gateway",
+        "description": "Central entry point for all API requests",
+        "type": "service"
+      }
+    ],
+    "dependencies": [
+      {
+        "from": "API Gateway",
+        "to": "Auth Service",
+        "relationship": "authenticates via"
+      }
+    ],
+    "constraints": [
+      {
+        "category": "performance",
+        "description": "API response time must be under 200ms"
+      }
+    ],
+    "integration_points": [
+      {
+        "name": "Payment Gateway",
+        "protocol": "REST/HTTPS",
+        "description": "Integration with Stripe for payment processing"
+      }
+    ],
+    "non_functional_requirements": [
+      {
+        "category": "scalability",
+        "requirement": "System must handle 10,000 concurrent users"
+      }
+    ],
+    "ambiguities": ["Database replication strategy not specified"],
+    "summary": "The system consists of a microservices architecture with 5 core services..."
+  }
+}

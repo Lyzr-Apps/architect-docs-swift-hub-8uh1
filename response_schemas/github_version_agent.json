@@ -1,0 +1,24 @@
+{
+  "agent_name": "GitHub Version Agent",
+  "agent_id": "6996ed1a48f72e2d6a13ffa3",
+  "description": "Commits the finalized design document to the specified GitHub repository and branch, creating or updating files with a descriptive commit message",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "repository_url": "string",
+    "file_path": "string",
+    "commit_message": "string",
+    "branch": "string",
+    "details": "string"
+  },
+  "example_response": {
+    "status": "success",
+    "repository_url": "https://github.com/user/arch-docs-repo",
+    "file_path": "docs/system-design-v1.md",
+    "commit_message": "Add system design document v1.0 for e-commerce platform",
+    "branch": "main",
+    "details": "Repository created and issue #1 opened to track document review"
+  }
+}

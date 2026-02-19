@@ -1,0 +1,54 @@
+{
+  "agents": {
+    "requirements_analyzer": {
+      "agent_id": "6996ecdd507e70aef3ea25bb",
+      "name": "Requirements Analyzer Agent",
+      "type": "sub_agent",
+      "parent": "6996ecec0ec35fe64b433816",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": []
+    },
+    "document_drafter": {
+      "agent_id": "6996ecdd00057fe9f1918ce3",
+      "name": "Document Drafter Agent",
+      "type": "sub_agent",
+      "parent": "6996ecec0ec35fe64b433816",
+      "provider": "anthropic",
+      "model": "claude-sonnet-4-5",
+      "tools": []
+    },
+    "document_generation_manager": {
+      "agent_id": "6996ecec0ec35fe64b433816",
+      "name": "Document Generation Manager",
+      "type": "manager",
+      "managed_agents": ["6996ecdd507e70aef3ea25bb", "6996ecdd00057fe9f1918ce3"],
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": []
+    },
+    "github_version_agent": {
+      "agent_id": "6996ed1a48f72e2d6a13ffa3",
+      "name": "GitHub Version Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GITHUB_CREATE_A_REPOSITORY_FOR_THE_AUTHENTICATED_USER", "GITHUB_CREATE_AN_ISSUE"]
+    },
+    "review_notification_agent": {
+      "agent_id": "6996ed1b48f72e2d6a13ffa5",
+      "name": "Review Notification Agent",
+      "type": "independent",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "tools": ["GMAIL_SEND_EMAIL", "GOOGLECALENDAR_CREATE_EVENT"]
+    }
+  },
+  "agent_ids": [
+    "6996ecdd507e70aef3ea25bb",
+    "6996ecdd00057fe9f1918ce3",
+    "6996ecec0ec35fe64b433816",
+    "6996ed1a48f72e2d6a13ffa3",
+    "6996ed1b48f72e2d6a13ffa5"
+  ]
+}

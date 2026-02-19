@@ -1,0 +1,47 @@
+{
+  "agent_name": "Document Drafter Agent",
+  "agent_id": "6996ecdd00057fe9f1918ce3",
+  "description": "Takes structured requirements and selected template, generates the full design document with architecture diagrams descriptions, data flow narratives, API contracts, and non-functional requirements",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "document_title": "string",
+    "template_used": "string",
+    "sections": [
+      {
+        "section_number": "string",
+        "section_title": "string",
+        "content": "string"
+      }
+    ],
+    "metadata": {
+      "version": "string",
+      "generated_date": "string",
+      "template_type": "string",
+      "total_sections": "number"
+    }
+  },
+  "example_response": {
+    "document_title": "E-Commerce Platform System Design Document",
+    "template_used": "Microservices Architecture Template",
+    "sections": [
+      {
+        "section_number": "1.0",
+        "section_title": "Executive Summary",
+        "content": "This document outlines the system design for..."
+      },
+      {
+        "section_number": "2.0",
+        "section_title": "System Architecture Overview",
+        "content": "The system follows a microservices architecture pattern..."
+      }
+    ],
+    "metadata": {
+      "version": "1.0",
+      "generated_date": "2026-02-19",
+      "template_type": "microservices",
+      "total_sections": 10
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "agent_name": "Document Generation Manager",
+  "agent_id": "6996ecec0ec35fe64b433816",
+  "description": "Coordinates requirements analysis and document drafting sub-agents; aggregates output into a complete structured design document",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "document_title": "string",
+    "template_used": "string",
+    "sections": [
+      {
+        "section_number": "string",
+        "section_title": "string",
+        "content": "string"
+      }
+    ],
+    "metadata": {
+      "version": "string",
+      "generated_date": "string",
+      "template_type": "string",
+      "total_sections": "number"
+    },
+    "analysis_summary": "string"
+  },
+  "example_response": {
+    "document_title": "sample string",
+    "template_used": "sample string",
+    "sections": [
+      {
+        "section_number": "sample string",
+        "section_title": "sample string",
+        "content": "sample string"
+      }
+    ],
+    "metadata": {
+      "version": "sample string",
+      "generated_date": "sample string",
+      "template_type": "sample string",
+      "total_sections": 0
+    },
+    "analysis_summary": "sample string"
+  }
+}
